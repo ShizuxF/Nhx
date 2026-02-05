@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Waly Foundation - Serving Humanity with Dignity & Care</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #050b18;
+            --bg-navy: #0c162f;
+            --neon-red: #ff003c;
+            --neon-green: #00ff88;
+            --neon-cyan: #00f7ff;
+            --neon-blue: #0066ff;
+            --neon-purple: #9d00ff;
+            --text-white: #f0f8ff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow-light: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-navy) 100%);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            background: rgba(5, 11, 24, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--neon-cyan);
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-urdu {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #aaa;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--neon-cyan);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: var(--neon-cyan);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(5, 11, 24, 0.85), rgba(12, 22, 47, 0.9)), 
+                        url('https://images.unsplash.com/photo-1516627145497-ae2c93e3ca88?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            background-attachment: fixed;
+            z-index: -1;
+            transform: translateY(0);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero-glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-light), 
+                        0 0 30px rgba(0, 247, 255, 0.1),
+                        0 0 60px rgba(0, 247, 255, 0.05);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeUp 0.8s forwards 0.3s;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            color: #ccc;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: none;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+
+        .btn-donate {
+            background: var(--neon-red);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 0, 60, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .btn-donate:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 0, 60, 0.6);
+        }
+
+        .btn-whatsapp {
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.6);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--neon-cyan);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2.5rem 1.5rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-light);
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 
+                        0 0 20px rgba(var(--card-glow), 0.3);
+        }
+
+        .stat-card:nth-child(1):hover { --card-glow: 0, 247, 255; }
+        .stat-card:nth-child(2):hover { --card-glow: 0, 255, 136; }
+        .stat-card:nth-child(3):hover { --card-glow: 157, 0, 255; }
+        .stat-card:nth-child(4):hover { --card-glow: 255, 0, 60; }
+
+        .stat-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card:nth-child(1) .stat-number { color: var(--neon-cyan); }
+        .stat-card:nth-child(2) .stat-number { color: var(--neon-green); }
+        .stat-card:nth-child(3) .stat-number { color: var(--neon-purple); }
+        .stat-card:nth-child(4) .stat-number { color: var(--neon-red); }
+
+        .stat-text {
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-light);
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
+                        0 0 25px rgba(0, 247, 255, 0.2);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-content {
+            padding: 2rem;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .service-desc {
+            color: #ccc;
+            font-size: 1rem;
+        }
+
+        /* Donation CTA Section */
+        .donation-cta {
+            padding: 6rem 5%;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 0, 60, 0.1) 0%, rgba(157, 0, 255, 0.1) 100%);
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .donation-cta::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .donation-cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            background: rgba(5, 11, 24, 0.9);
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-cyan);
+        }
+
+        .copyright {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        /* Donate Page */
+        .donate-page {
+            min-height: 100vh;
+            padding: 8rem 5% 5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donate-container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-light), 
+                        0 0 40px rgba(0, 247, 255, 0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeUp 0.8s forwards 0.3s;
+        }
+
+        .donate-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .payment-methods {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .payment-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qr-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            padding: 10px;
+            background: white;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .bank-details {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .detail-label {
+            font-weight: 600;
+            width: 150px;
+            color: #ccc;
+        }
+
+        .detail-value {
+            flex: 1;
+            color: white;
+            word-break: break-all;
+        }
+
+        .whatsapp-proof {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 5px 15px rgba(255, 0, 60, 0.4);
+            }
+            50% {
+                box-shadow: 0 5px 25px rgba(255, 0, 60, 0.8);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .donation-cta h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 5%;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(5, 11, 24, 0.95);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-glass-card {
+                padding: 2rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.8rem;
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .donation-cta h2 {
+                font-size: 1.8rem;
+            }
+            
+            .donate-container {
+                padding: 2rem;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .detail-label {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .stat-card, .service-card {
+                padding: 1.5rem 1rem;
+            }
+            
+            .donate-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Utility classes for scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <a href="#" class="logo">
+            <i class="fas fa-hands-helping logo-icon"></i>
+            <div class="logo-text">
+                <span>Data Waly Foundation</span>
+                <span class="logo-urdu">داتا والی فاؤنڈیشن</span>
+            </div>
+        </a>
+        
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <nav>
+            <ul id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#stats">Impact</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-content">
+            <div class="hero-glass-card reveal">
+                <h1>Serving Humanity with Dignity & Care</h1>
+                <p>Free marriages, medical care, laboratory services & education for poor families. Join us in making a difference in the lives of those in need.</p>
+                <div class="hero-buttons">
+                    <a href="donate.html" class="btn btn-donate">
+                        <i class="fas fa-heart"></i> Donate Now
+                    </a>
+                    <a href="https://wa.me/923001234567" target="_blank" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Help
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="stats">
+        <h2 class="section-title reveal">Our Impact in Numbers</h2>
+        <div class="stats-container">
+            <div class="stat-card reveal">
+                <div class="stat-emoji">👰</div>
+                <div class="stat-number">500+</div>
+                <div class="stat-text">Marriages</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-emoji">🏥</div>
+                <div class="stat-number">10,000+</div>
+                <div class="stat-text">Treatments</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-emoji">📚</div>
+                <div class="stat-number">3,000+</div>
+                <div class="stat-text">Students</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-emoji">🧪</div>
+                <div class="stat-number">1,000+</div>
+                <div class="stat-text">Lab Tests</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title reveal">Our Services</h2>
+        <div class="services-container">
+            <div class="service-card reveal">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Poor Girls Marriage" class="service-img">
+                <div class="service-content">
+                    <h3 class="service-title">Poor Girls Marriage</h3>
+                    <p class="service-desc">Providing financial support and arrangements for marriage of underprivileged girls to help them start a new life with dignity.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80" alt="Free Medical Care" class="service-img">
+                <div class="service-content">
+                    <h3 class="service-title">Free Medical Care</h3>
+                    <p class="service-desc">Offering free medical consultations, treatments, and medicines to those who cannot afford healthcare services.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2025&q=80" alt="Laboratory Services" class="service-img">
+                <div class="service-content">
+                    <h3 class="service-title">Laboratory Services</h3>
+                    <p class="service-desc">Free diagnostic tests and laboratory services for accurate medical diagnosis and treatment planning.</p>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Education Support" class="service-img">
+                <div class="service-content">
+                    <h3 class="service-title">Education Support</h3>
+                    <p class="service-desc">Scholarships, school supplies, and educational resources for children from low-income families to continue their education.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation CTA Section -->
+    <section class="donation-cta">
+        <h2 class="reveal">Your donation can change someone's life</h2>
+        <a href="donate.html" class="btn btn-donate" style="font-size: 1.3rem; padding: 1.2rem 3rem;">
+            <i class="fas fa-heart"></i> Donate Now
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-hands-helping"></i>
+                <span>Data Waly Foundation</span>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#stats">Impact</a>
+                <a href="#services">Services</a>
+                <a href="donate.html">Donate</a>
+                <a href="https://wa.me/923001234567" target="_blank">Contact</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Data Waly Foundation (داتا والی فاؤنڈیشن). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Donate Page (Initially Hidden) -->
+    <div id="donatePage" class="donate-page" style="display: none;">
+        <div class="donate-container">
+            <h1 class="donate-title">Support Our Cause</h1>
+            
+            <div class="payment-methods">
+                <!-- JazzCash Payment -->
+                <div class="payment-method">
+                    <h2 class="payment-title">
+                        <i class="fas fa-qrcode"></i> JazzCash Payment
+                    </h2>
+                    <p>Scan the QR code below to donate via JazzCash:</p>
+                    
+                    <div class="qr-container">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=03001234567" alt="JazzCash QR Code" class="qr-code">
+                        <p style="margin-top: 1rem; color: #ccc;">JazzCash Number: 0300-1234567</p>
+                    </div>
+                </div>
+                
+                <!-- Bank Transfer -->
+                <div class="payment-method">
+                    <h2 class="payment-title">
+                        <i class="fas fa-university"></i> Bank Transfer
+                    </h2>
+                    <p>You can also donate via direct bank transfer:</p>
+                    
+                    <div class="bank-details">
+                        <div class="detail-row">
+                            <div class="detail-label">Bank Name:</div>
+                            <div class="detail-value">Habib Bank Limited (HBL)</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Account Title:</div>
+                            <div class="detail-value">Data Waly Foundation</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Account Number:</div>
+                            <div class="detail-value">0123456789012</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">IBAN:</div>
+                            <div class="detail-value">PK36HABB0000123456789012</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Branch Code:</div>
+                            <div class="detail-value">0123</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- WhatsApp Proof Button -->
+            <div class="whatsapp-proof">
+                <p style="margin-bottom: 1.5rem; color: #ccc;">After making a donation, please send the payment proof via WhatsApp for our records:</p>
+                <a href="https://wa.me/923001234567?text=Hello%2C%20I%20have%20made%20a%20donation%20to%20Data%20Waly%20Foundation%20and%20here%20is%20the%20proof." target="_blank" class="btn btn-whatsapp" style="font-size: 1.2rem; padding: 1rem 2.5rem;">
+                    <i class="fab fa-whatsapp"></i> Send Payment Proof on WhatsApp
+                </a>
+            </div>
+            
+            <!-- Back to Home Button -->
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" id="backToHome" class="btn" style="background: rgba(255,255,255,0.1); color: white;">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const revealPoint = 150;
+            
+            revealElements.forEach(element => {
+                const revealTop = element.getBoundingClientRect().top;
+                
+                if (revealTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', revealOnScroll);
+        // Initial check on page load
+        revealOnScroll();
+
+        // Parallax effect for hero background
+        const heroBg = document.getElementById('heroBg');
+        
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * 0.5;
+            heroBg.style.transform = `translateY(${rate}px)`;
+        });
+
+        // 3D hover effect for cards
+        const cards = document.querySelectorAll('.stat-card, .service-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateY = (x - centerX) / 25;
+                const rotateX = (centerY - y) / 25;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+            });
+        });
+
+        // Simple page navigation (for demo purposes)
+        document.addEventListener('DOMContentLoaded', () => {
+            const donateLinks = document.querySelectorAll('a[href="donate.html"], a[href="#donate"]');
+            const donatePage = document.getElementById('donatePage');
+            const backToHomeBtn = document.getElementById('backToHome');
+            
+            donateLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // Hide all sections
+                    document.querySelectorAll('section, footer').forEach(el => {
+                        el.style.display = 'none';
+                    });
+                    // Show donate page
+                    donatePage.style.display = 'flex';
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            backToHomeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Show all sections
+                document.querySelectorAll('section, footer').forEach(el => {
+                    el.style.display = 'block';
+                });
+                // Hide donate page
+                donatePage.style.display = 'none';
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+    </script>
+</body>
+</html>
